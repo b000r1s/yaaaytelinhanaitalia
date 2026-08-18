@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tela a Dois — transmissão privada</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Tela inicial: criar ou entrar em uma sala -->
+  <main id="setupScreen" class="screen">
+    <div class="signal-frame">
+      <div class="rec-dot" aria-hidden="true"></div>
+      <p class="eyebrow">CANAL PRIVADO · 2 PESSOAS</p>
+      <h1>Tela a Dois</h1>
+      <p class="subtitle">
+        Um canal de transmissão só seu. Crie a sala, mande o link para
+        o seu amigo, e prontinho — tela em alta qualidade, direto de
+        navegador para navegador.
+      </p>
+
+      <button id="createBtn" class="btn primary">Criar sala</button>
+
+      <div id="linkBox" class="link-box hidden">
+        <p class="link-label">Mande este link para a outra pessoa:</p>
+        <div class="link-row">
+          <input id="linkInput" type="text" readonly aria-label="Link do convite" />
+          <button id="copyBtn" class="btn secondary">Copiar</button>
+        </div>
+        <p class="hint">A sala aceita só vocês dois — se alguém mais tentar entrar, o link não vai funcionar.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tela da chamada -->
+  <main id="callScreen" class="screen hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="rec-dot small" aria-hidden="true"></span>
+        <h2>Tela a Dois</h2>
+      </div>
+      <span id="status" class="status">conectando…</span>
+    </header>
+
+    <section class="controls">
+      <label for="qualitySelect">Qualidade da transmissão</label>
+      <select id="qualitySelect">
+        <option value="low">Leve — 720p · 15fps</option>
+        <option value="medium" selected>Padrão — 1080p · 30fps</option>
+        <option value="high">Alta — 1080p · 60fps</option>
+        <option value="ultra">Máxima — 4K · 30fps</option>
+      </select>
+
+      <button id="startShareBtn" class="btn primary">Compartilhar minha tela</button>
+      <button id="stopShareBtn" class="btn danger" disabled>Parar</button>
+    </section>
+
+    <section class="video-grid">
+      <div class="video-tile">
+        <video id="localVideo" autoplay muted playsinline></video>
+        <span class="tile-label">Você <span id="localLiveTag" class="live-tag hidden">AO VIVO</span></span>
+        <div class="empty-hint" id="localEmptyHint">Sua tela aparece aqui quando você compartilhar</div>
+      </div>
+      <div class="video-tile">
+        <video id="remoteVideo" autoplay playsinline></video>
+        <span class="tile-label">Seu amigo <span id="remoteLiveTag" class="live-tag hidden">AO VIVO</span></span>
+        <div class="empty-hint" id="remoteEmptyHint">Esperando a tela do outro lado…</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="client.js"></script>
+</body>
+</html>
